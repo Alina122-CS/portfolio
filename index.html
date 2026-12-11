@@ -1,0 +1,1300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171b1e">
+<title>Alina Junaid | Professional Portfolio</title>
+
+<style>
+/* =========================
+   1. GLOBAL STYLING
+========================= */
+
+:root {
+    --bg: #171b1e;
+    --bg2: #1e2428;
+    --card: #252d31;
+    --green: #00ffc6;
+    --green-dark: #00c99b;
+    --white: #ffffff;
+    --muted: #b2bdc0;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+.container {
+    width: 84%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+section {
+    padding: 95px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    font-weight: 750;
+}
+
+.section-heading h2 span {
+    color: var(--green);
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.green {
+    color: var(--green);
+}
+
+/* =========================
+   2. NAVIGATION BAR
+========================= */
+
+header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(23,27,30,.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+}
+
+.navbar {
+    width: 84%;
+    max-width: 1200px;
+    margin: auto;
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--green);
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: #e5e5e5;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--green);
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    color: var(--green);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* =========================
+   3. HOME SECTION
+========================= */
+
+.home {
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    background:
+      radial-gradient(ellipse at 85% 40%, rgba(0,255,198,.08), transparent 40%);
+}
+
+.home-content {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.intro {
+    max-width: 680px;
+}
+
+.welcome {
+    display: inline-block;
+    color: var(--green);
+    background: rgba(0,255,198,.08);
+    padding: 8px 17px;
+    border-radius: 30px;
+    border: 1px solid rgba(0,255,198,.2);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.intro h1 {
+    font-size: clamp(40px, 5vw, 66px);
+    line-height: 1.15;
+    margin-bottom: 12px;
+}
+
+.intro h2 {
+    font-size: clamp(20px, 2.5vw, 29px);
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 23px;
+}
+
+.typing {
+    color: var(--green);
+    border-right: 2px solid var(--green);
+    padding-right: 4px;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 600px;
+    margin-bottom: 28px;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border: 2px solid var(--green);
+    border-radius: 30px;
+    color: var(--bg);
+    background: var(--green);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: transparent;
+    color: var(--green);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--green);
+}
+
+.btn-outline:hover {
+    background: var(--green);
+    color: var(--bg);
+}
+
+.profile-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.profile-frame {
+    width: 310px;
+    height: 310px;
+    padding: 8px;
+    border: 3px solid var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 35px rgba(0,255,198,.18);
+    position: relative;
+    background: var(--card);
+}
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: none;
+}
+
+.profile-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 90px;
+    font-weight: 800;
+    color: var(--green);
+    background: linear-gradient(140deg,#303b3d,#192023);
+}
+
+.upload-label {
+    background: var(--card);
+    border: 1px solid var(--green);
+    color: var(--green);
+    border-radius: 25px;
+    padding: 9px 18px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.upload-label:hover {
+    background: var(--green);
+    color: var(--bg);
+}
+
+#photoInput {
+    display: none;
+}
+
+.photo-note {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* =========================
+   4. ABOUT SECTION
+========================= */
+
+.about {
+    background: var(--bg2);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.about-visual {
+    min-height: 320px;
+    background: linear-gradient(145deg,#263b39,#202629);
+    border: 1px solid rgba(0,255,198,.25);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.about-visual h3 {
+    color: var(--green);
+    font-size: 30px;
+}
+
+.about-visual p {
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.about-text h3 {
+    font-size: 28px;
+    margin-bottom: 17px;
+}
+
+.about-text p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.personal-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.info-item {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.info-item strong {
+    color: var(--green);
+}
+
+/* =========================
+   5. SKILLS SECTION
+========================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.skill-card {
+    background: var(--card);
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    border-color: var(--green);
+    transform: translateY(-6px);
+}
+
+.skill-card .skill-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    color: var(--green);
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================
+   6. EDUCATION SECTION
+========================= */
+
+.education {
+    background: var(--bg2);
+}
+
+.timeline {
+    max-width: 800px;
+    margin: auto;
+    border-left: 2px solid var(--green);
+    padding-left: 35px;
+}
+
+.timeline-card {
+    position: relative;
+    padding: 27px;
+    background: var(--card);
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+}
+
+.timeline-card::before {
+    content: "";
+    position: absolute;
+    left: -44px;
+    top: 30px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+}
+
+.timeline-card .year {
+    color: var(--green);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.timeline-card h3 {
+    font-size: 21px;
+    margin: 7px 0;
+}
+
+.timeline-card p {
+    color: var(--muted);
+}
+
+/* =========================
+   7. PROJECT SECTION
+========================= */
+
+.projects {
+    background: var(--bg);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 23px;
+}
+
+.project-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    transition: .3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--green);
+}
+
+.project-number {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--green);
+    opacity: .8;
+    margin-bottom: 13px;
+}
+
+.project-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 14px;
+    flex: 1;
+}
+
+.project-tag {
+    display: inline-block;
+    width: fit-content;
+    margin-top: 20px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(0,255,198,.09);
+    color: var(--green);
+    font-size: 12px;
+}
+
+/* =========================
+   8. CONTACT SECTION
+========================= */
+
+.contact {
+    background: var(--bg2);
+}
+
+.contact-box {
+    max-width: 750px;
+    margin: auto;
+    padding: 40px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    text-align: center;
+}
+
+.contact-box h3 {
+    font-size: 26px;
+    color: var(--green);
+    margin-bottom: 12px;
+}
+
+.contact-box > p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.contact-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.contact-item {
+    background: var(--bg2);
+    border-radius: 10px;
+    padding: 13px 18px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.contact-item strong {
+    color: var(--green);
+}
+
+/* =========================
+   9. FOOTER
+========================= */
+
+footer {
+    padding: 25px 10%;
+    text-align: center;
+    background: #121619;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+footer span {
+    color: var(--green);
+}
+
+/* =========================
+   10. RESPONSIVE DESIGN
+========================= */
+
+@media(max-width: 950px) {
+    .container, .navbar {
+        width: 90%;
+    }
+
+    .home-content {
+        gap: 30px;
+    }
+
+    .profile-frame {
+        width: 260px;
+        height: 260px;
+    }
+
+    .skills-grid, .projects-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    section {
+        padding: 70px 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        background: #171b1e;
+        padding: 20px 7%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .home-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .profile-area {
+        grid-row: 1;
+    }
+
+    .intro p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .button-group {
+        justify-content: center;
+    }
+
+    .profile-frame {
+        width: 225px;
+        height: 225px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid, .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .personal-info {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 31px;
+    }
+
+    .contact-box {
+        padding: 25px;
+    }
+}
+
+/* =========================
+   11. PRINT SETTINGS
+========================= */
+
+@media print {
+    @page {
+        margin: 15mm;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    header, .upload-label, .photo-note,
+    .button-group, footer {
+        display: none !important;
+    }
+
+    section {
+        padding: 25px 0;
+        background: white !important;
+        color: black !important;
+        break-inside: avoid;
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    .home-content, .about-content {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .profile-frame {
+        width: 180px;
+        height: 180px;
+        box-shadow: none;
+    }
+
+    .profile-frame img {
+        display: block;
+    }
+
+    .profile-placeholder {
+        color: black;
+    }
+
+    .section-heading h2,
+    .intro h1, .intro h2,
+    .about-text h3, .timeline-card h3,
+    .project-card h3 {
+        color: black !important;
+    }
+
+    .intro p, .about-text p,
+    .skill-card p, .timeline-card p,
+    .project-card p, .section-heading p {
+        color: #333 !important;
+    }
+
+    .skill-card, .timeline-card,
+    .project-card, .contact-box,
+    .about-visual {
+        background: white !important;
+        border: 1px solid #aaa;
+        color: black !important;
+        break-inside: avoid;
+    }
+
+    .green, .skill-card h3,
+    .timeline-card .year,
+    .project-tag, .contact-box h3 {
+        color: #00896b !important;
+    }
+
+    .skills-grid, .projects-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+    <div class="navbar">
+
+        <a href="#home" class="logo">Alina<span>.</span></a>
+
+        <button class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- HOME -->
+<section class="home" id="home">
+<div class="container home-content">
+
+    <div class="intro">
+
+        <span class="welcome">WELCOME TO MY PORTFOLIO</span>
+
+        <h1>Hi, I'm <span class="green">Alina Junaid</span></h1>
+
+        <h2>I'm a <span class="typing" id="typing"></span></h2>
+
+        <p>
+            I am a Computer Science student passionate about
+            web development, creative designing and digital
+            technologies. I enjoy learning new skills and
+            transforming ideas into meaningful digital experiences.
+        </p>
+
+        <div class="button-group">
+            <a href="#projects" class="btn">Explore My Work</a>
+
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+
+            <button class="btn btn-outline"
+            onclick="window.print()">Save as PDF</button>
+        </div>
+
+    </div>
+
+    <!-- PROFILE PICTURE OPTION -->
+    <div class="profile-area">
+
+        <div class="profile-frame">
+
+            <div class="profile-placeholder" id="placeholder">
+                AJ
+            </div>
+
+            <img id="profileImage" src="" alt="Alina Junaid">
+
+        </div>
+
+        <label for="photoInput" class="upload-label">
+            + Upload Your Profile Picture
+        </label>
+
+        <input type="file" id="photoInput"
+        accept="image/jpeg,image/png,image/webp">
+
+        <p class="photo-note">
+            Select a JPG, PNG or WEBP picture from your laptop.
+        </p>
+
+    </div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>About <span>Me</span></h2>
+        <p>Get to know more about my background and interests.</p>
+    </div>
+
+    <div class="about-content">
+
+        <div class="about-visual">
+            <div>
+                <h3>Creative Mind.<br>Technical Skills.</h3>
+                <p>Learning today, building for tomorrow.</p>
+            </div>
+        </div>
+
+        <div class="about-text">
+
+            <h3>Who Am I?</h3>
+
+            <p>
+                My name is Alina Junaid. I am currently pursuing
+                a Bachelor's degree in Computer Science at
+                Women University Multan.
+            </p>
+
+            <p>
+                I have a strong interest in web development,
+                WordPress, digital marketing and graphic designing.
+                I enjoy exploring modern technologies and
+                developing creative digital solutions.
+            </p>
+
+            <p>
+                I have worked on WordPress website development
+                and Canva designs. I am also developing my
+                Final Year Project, an AI-Powered Smart Study
+                Assistant.
+            </p>
+
+            <p>
+                My goal is to continuously improve my technical
+                abilities and build a successful career in the
+                IT industry.
+            </p>
+
+            <div class="personal-info">
+
+                <div class="info-item">
+                    <strong>Name:</strong> Alina Junaid
+                </div>
+
+                <div class="info-item">
+                    <strong>Degree:</strong> BS Computer Science
+                </div>
+
+                <div class="info-item">
+                    <strong>University:</strong> Women University Multan
+                </div>
+
+                <div class="info-item">
+                    <strong>Location:</strong> Pakistan
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+/<section id="skills">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>My <span>Skills</span></h2>
+        <p>Technologies and tools I work with and continue to learn.</p>
+    </div>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+            <div class="skill-icon">🌐</div>
+            <h3>HTML</h3>
+            <p>Creating structured and organized web pages using HTML.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🎨</div>
+            <h3>CSS</h3>
+            <p>Designing attractive layouts and responsive websites.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">⚡</div>
+            <h3>JavaScript</h3>
+            <p>Learning interactive web development and functionality.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">💻</div>
+            <h3>WordPress</h3>
+            <p>Website development using WordPress and Elementor.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🖌️</div>
+            <h3>Canva</h3>
+            <p>Creating social media graphics and creative designs.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">📈</div>
+            <h3>Digital Marketing</h3>
+            <p>Learning online marketing strategies and techniques.</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>My <span>Education</span></h2>
+        <p>My academic journey and qualifications.</p>
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-card">
+            <span class="year">2023 – 2027</span>
+            <h3>Bachelor of Science in Computer Science</h3>
+            <p>Women University Multan</p>
+            <p>Currently pursuing undergraduate studies.</p>
+        </div>
+
+        <div class="timeline-card">
+            <span class="year">Completed 2023</span>
+            <h3>Intermediate – Medical Science</h3>
+            <p>Punjab College, Khanewal</p>
+            <p>Completed intermediate education.</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>My <span>Projects</span></h2>
+        <p>A showcase of my academic and practical work.</p>
+    </div>
+
+    <div class="projects-grid">
+
+        <div class="project-card">
+            <div class="project-number">01</div>
+            <h3>Sista Cafe Website</h3>
+            <p>
+                A food website developed using WordPress and
+                Elementor. It includes food categories, product
+                sections, contact information and an attractive
+                user interface.
+            </p>
+            <span class="project-tag">WordPress | Elementor</span>
+        </div>
+
+        <div class="project-card">
+            <div class="project-number">02</div>
+            <h3>AI-Powered Smart Study Assistant</h3>
+            <p>
+                My Final Year Project, designed to support
+                students in their learning process through
+                AI-powered study assistance and educational
+                features. Currently in development.
+            </p>
+            <span class="project-tag">Final Year Project</span>
+        </div>
+
+        <div class="project-card">
+            <div class="project-number">03</div>
+            <h3>Personal Portfolio Website</h3>
+            <p>
+                A professional portfolio website that presents
+                my introduction, education, technical skills,
+                projects and contact information.
+            </p>
+            <span class="project-tag">HTML | CSS | JavaScript</span>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>Contact <span>Me</span></h2>
+        <p>Let's connect and create something meaningful.</p>
+    </div>
+
+    <div class="contact-box">
+
+        <h3>Thank You for Visiting!</h3>
+
+        <p>
+            I am always interested in learning, collaboration
+            and new opportunities. Feel free to get in touch.
+        </p>
+
+        <div class="contact-details">
+
+            <div class="contact-item">
+                <strong>Email:</strong>
+                <a id="emailLink" href="mailto:alinajunaid82@gmail.com">
+                    alinajunaid82@gmail.com
+                </a>
+            </div>
+
+            <div class="contact-item">
+                <strong>Location:</strong> Pakistan
+            </div>
+
+            <div class="contact-item">
+                <strong>Field:</strong> Computer Science
+            </div>
+
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>Designed & Developed by
+    <span>Alina Junaid</span></p>
+    <p>© 2026 All Rights Reserved.</p>
+</footer>
+
+<script>
+
+/* =========================
+   1. MOBILE NAVIGATION
+========================= */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+    navLinks.classList.toggle("show");
+
+    const isOpen = navLinks.classList.contains("show");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+    });
+});
+
+
+/* =========================
+   2. TYPING ANIMATION
+========================= */
+
+const words = [
+    "Web Developer",
+    "Web Designer",
+    "Digital Marketer",
+    "Computer Science Student"
+];
+
+let wordIndex = 0;
+let characterIndex = 0;
+let deleting = false;
+
+const typingElement = document.getElementById("typing");
+
+function typeEffect() {
+
+    const currentWord = words[wordIndex];
+
+    if (deleting) {
+        characterIndex--;
+    } else {
+        characterIndex++;
+    }
+
+    typingElement.textContent =
+        currentWord.substring(0, characterIndex);
+
+    let delay = deleting ? 55 : 100;
+
+    if (!deleting && characterIndex === currentWord.length) {
+        deleting = true;
+        delay = 1500;
+    }
+
+    if (deleting && characterIndex === 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        delay = 400;
+    }
+
+    setTimeout(typeEffect, delay);
+}
+
+typeEffect();
+
+
+/* =========================
+   3. PROFILE PICTURE UPLOAD
+========================= */
+
+const photoInput = document.getElementById("photoInput");
+const profileImage = document.getElementById("profileImage");
+const placeholder = document.getElementById("placeholder");
+
+function showPhoto(dataURL) {
+    profileImage.src = dataURL;
+    profileImage.style.display = "block";
+    placeholder.style.display = "none";
+}
+
+try {
+    const savedPhoto = localStorage.getItem("alinaPortfolioPhoto");
+
+    if (savedPhoto) {
+        showPhoto(savedPhoto);
+    }
+} catch (error) {
+    console.log("Saved picture could not be loaded.");
+}
+
+photoInput.addEventListener("change", function(event) {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        alert("Please select a JPG, PNG or WEBP image.");
+        photoInput.value = "";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert("Please select an image smaller than 5 MB.");
+        photoInput.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+        const image = new Image();
+
+        image.onload = function() {
+
+            const canvas = document.createElement("canvas");
+            const maxSize = 600;
+
+            let width = image.width;
+            let height = image.height;
+
+            if (width > height && width > maxSize) {
+                height = Math.round(height * maxSize / width);
+                width = maxSize;
+            } else if (height > maxSize) {
+                width = Math.round(width * maxSize / height);
+                height = maxSize;
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const context = canvas.getContext("2d");
+            context.drawImage(image, 0, 0, width, height);
+
+            const optimizedPhoto = canvas.toDataURL("image/jpeg", 0.8);
+
+            showPhoto(optimizedPhoto);
+
+            try {
+                localStorage.setItem(
+                    "alinaPortfolioPhoto",
+                    optimizedPhoto
+                );
+            } catch (error) {
+                alert("Picture displayed, but could not be saved permanently.");
+            }
+        };
+
+        image.src = e.target.result;
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+/* =========================
+   4. ACTIVE NAVIGATION
+========================= */
+
+const allSections = document.querySelectorAll("section[id]");
+const allNavLinks = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", function() {
+
+    let currentSection = "";
+
+    allSections.forEach(section => {
+        const sectionTop = section.offsetTop - 130;
+
+        if (window.scrollY >= sectionTop) {
+            currentSection = section.getAttribute("id");
+        }
+    });
+
+    allNavLinks.forEach(link => {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + currentSection) {
+            link.classList.add("active");
+        }
+    });
+
+});
+
+</script>
+
+</body>
+</html>
